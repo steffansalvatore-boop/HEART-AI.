@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   const ai = Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
   return res.status(200).json({
     ai,
-    model: ai ? (process.env.AI_MODEL || 'google/gemini-2.5-flash-lite') : null,
+    model: ai ? (process.env.AI_MODEL || 'reflection/beam-free') : null,
     note: ai ? 'Model je nakonfigurovan, je treba otestovat odpoved.' : 'Na serveru zatim neni povolene AI Gateway prihlaseni.'
   });
 }
