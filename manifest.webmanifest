@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "HEART AI – tvoje osobní asistentka",
+  "short_name": "HEART AI",
+  "description": "Česká osobní asistentka s chatem, hlasem, pamětí a tvorbou projektů.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1123",
+  "theme_color": "#10162c",
+  "lang": "cs",
+  "icons": [
+    {
+      "src": "./icons/heart.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
