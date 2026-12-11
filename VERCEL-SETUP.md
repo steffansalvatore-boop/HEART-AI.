@@ -5,7 +5,7 @@ Toto je existující webová aplikace HEART AI a připravené bezpečné servero
 ## Nasazení
 1. Propoj GitHub repozitář s Vercel a nasaď jako **Other** (statický web + serverless API v adresáři `api/`).
 2. Vercel AI Gateway používá OIDC při nasazení nebo serverovou proměnnou `AI_GATEWAY_API_KEY`; klíč nikdy nepatří do `index.html`.
-3. Použij model `google/gemini-2.5-flash-lite` nebo nastav model pomocí `AI_MODEL`.
+3. Použij model `reflection/beam-free` nebo nastav model pomocí `AI_MODEL`.
 4. Ověř `https://<vercel-projekt>/api/health` a následně otestuj chat.
 5. Pro již nainstalovanou GitHub Pages aplikaci se URL backendu zapojí až po ověření Vercel nasazení. **Nepřesměrovávat před testem.**
 
