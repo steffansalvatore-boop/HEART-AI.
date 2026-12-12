@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10162c">
 <meta name="description" content="HEART AI – tvoje česká osobní asistentka s hlasem, pamětí a tvorbou projektů.">
-<title>HEART AI 3.4 • Osobní asistentka</title>
+<title>HEART AI 3.5 BETA • Asistentka zdarma</title>
 <style>
 :root { color-scheme:dark; --bg:#0b1123; --surface:#151e37; --surface2:#1b2849; --elevated:#233358; --line:rgba(191,205,252,.14); --text:#f7f8ff; --sub:#aebcdb; --pink:#ff63ad; --purple:#876cff; --accent:#ff66b7; --green:#77e6ba; --danger:#ff8c9d; --shade:rgba(4,8,22,.55); --shadow:0 28px 80px rgba(0,0,0,.25); }
 :root[data-theme="light"] {color-scheme:light; --bg:#f4f6fd; --surface:#ffffff; --surface2:#f0f3ff; --elevated:#e9ecff; --line:rgba(48,57,99,.13); --text:#202541; --sub:#66718f; --pink:#df388b; --purple:#7760e8; --accent:#dc338a; --green:#18865d; --danger:#cf3860; --shade:rgba(34,40,67,.12); --shadow:0 20px 70px rgba(35,40,86,.12); }
@@ -23,6 +23,7 @@
 @media (max-width:1100px){.app{grid-template-columns:224px minmax(0,1fr)}.top{padding:16px 25px}.view{padding:23px 24px}.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{min-height:79px}.greeting{margin-bottom:15px}}
 @media (max-width:740px){.app{display:block;min-height:0;height:100dvh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:15;transform:translateX(-104%);box-shadow:var(--shadow);transition:transform .22s}.sidebar.open{transform:translateX(0)}.sidebarOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:14}.sidebarOverlay.visible{display:block}.main{height:100dvh}.mobileMenu{display:inline-grid}.top{padding:11px 14px;min-height:64px}.topTag{display:none}.pageTitle{font-size:16px}.view{padding:20px 14px 26px}.view.chatview.active{padding-bottom:10px}.greeting{margin-bottom:10px}.eyebrow{font-size:10px;margin-bottom:5px}.big{font-size:25px}.blurb{font-size:12px}.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.quick{padding:10px 12px;gap:4px;min-height:67px}.quickIcon{font-size:16px}.quick b{font-size:11px}.quick span:last-child{font-size:9px}.chatLog{padding:13px 10px;gap:10px}.chatShell{border-radius:13px}.compose{padding:10px}.bubble{font-size:12px;padding:9px 11px}.split,.projectGrid{grid-template-columns:1fr}.panel{padding:17px}.controls .hint{display:none}}
 @media(max-height:700px){.greeting{margin-bottom:7px}.quickGrid{margin:11px 0}.quick{min-height:61px}}
+.betaStrip{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:12px 0 16px;border:1px solid rgba(255,117,185,.35);background:rgba(255,95,170,.08);border-radius:13px;font-size:12px;line-height:1.55}.betaStrip strong{color:var(--pink);letter-spacing:.7px;font-size:11px}.betaStrip span{color:var(--sub)}.betaLinks a{color:var(--text);text-underline-offset:2px}.betaLinks a:hover{color:var(--pink)}
 </style>
 </head>
 <body>
@@ -39,13 +40,14 @@
     <button class="navbtn" data-view="voice"><span>🎙️</span> Hlas a osobnost</button>
     <button class="navbtn" data-view="settings"><span>⚙️</span> Nastavení</button>
   </nav>
-  <div class="sideBottom"><div class="sidebarCard"><div class="statusLine"><i class="dot" id="statusDot"></i><span id="statusText">Zjišťuji připojení…</span></div><p class="mini" id="statusExplain" style="margin-bottom:0">Základní funkce jsou dostupné offline.</p></div><div class="sideFoot">HEART AI 3.2 · vytvořeno s ♥</div></div>
+  <div class="sideBottom"><div class="sidebarCard"><div class="statusLine"><i class="dot" id="statusDot"></i><span id="statusText">Zjišťuji připojení…</span></div><p class="mini" id="statusExplain" style="margin-bottom:0">Základní funkce jsou dostupné offline.</p></div><div class="sideFoot">HEART AI 3.5 BETA · vytvořeno s ♥</div></div>
 </aside>
 <div class="sidebarOverlay" id="sidebarOverlay"></div>
 <div class="main">
-  <header class="top"><div class="flex"><button class="iconBtn mobileMenu" id="menuToggle" aria-label="Otevřít nabídku"><span class="hamburger">☰</span></button><div><div class="pageTitle" id="pageTitle">Chat s HEART AI</div><div class="pageSub" id="pageSub">Tvoje osobní asistentka pro práci a tvorbu</div></div></div><div class="topright"><span class="topTag">♥ HEART AI 3.2</span><button class="iconBtn" id="themeShortcut" aria-label="Přepnout světlý a tmavý režim" title="Přepnout vzhled">◐</button></div></header>
+  <header class="top"><div class="flex"><button class="iconBtn mobileMenu" id="menuToggle" aria-label="Otevřít nabídku"><span class="hamburger">☰</span></button><div><div class="pageTitle" id="pageTitle">Chat s HEART AI</div><div class="pageSub" id="pageSub">Tvoje osobní asistentka pro práci a tvorbu</div></div></div><div class="topright"><span class="topTag">♥ HEART AI BETA</span><button class="iconBtn" id="themeShortcut" aria-label="Přepnout světlý a tmavý režim" title="Přepnout vzhled">◐</button></div></header>
   <section class="view chatview active" data-page="chat"><div class="wide">
     <div class="greeting"><div class="eyebrow">VÍTEJ ZPĚT</div><h1 class="big">Ahoj! <span style="color:var(--pink)">♥</span></h1><p class="blurb">Povídej si, vytvářej projekty a měj vše na jednom místě.</p>
+       <div class="betaStrip" role="note"><strong>♥ HEART AI BETA · ZDARMA</strong><span>První veřejné testování. AI může mít omezenou dostupnost a může se mýlit. Nepiš citlivá data.</span><span class="betaLinks"><a href="./beta.html" target="_blank" rel="noopener">O beta verzi</a> · <a href="./soukromi.html" target="_blank" rel="noopener">Soukromí</a> · <a href="./podminky.html" target="_blank" rel="noopener">Podmínky</a></span></div>
       <div class="quickGrid">
         <button class="quick" data-quick="projects"><span class="quickIcon">🧩</span><b>Vytvořit aplikaci</b><span>Webové projekty a kód</span></button>
         <button class="quick" data-quick="translator"><span class="quickIcon">🌎</span><b>Přeložit text</b><span>Česky a další jazyky</span></button>
