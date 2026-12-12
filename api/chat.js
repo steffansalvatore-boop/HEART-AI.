@@ -3,6 +3,20 @@ import { generateText } from 'ai';
 // Skutečný AI chat: tajné přístupy zůstávají na serveru, nikdy v HTML aplikaci.
 const MODEL = process.env.AI_MODEL || 'nvidia/nemotron-3.5-lightning-free';
 const GITHUB_ORIGIN = 'https://steffansalvatore-boop.github.io';
+// Jednoduchá beta ochrana proti příliš rychlým požadavkům. Je lokální pro jednu instanci.
+const recentRequests = new Map();
+function isRateLimited(req) {
+  const ip=String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  const now=Date.now();
+  if (recentRequests.size>2000) {
+    for (const [k,v] of recentRequests) if(now-v.since>120000) recentRequests.delete(k);
+  }
+  const entry=recentRequests.get(ip);
+  if(!entry || now-entry.since>=60000){recentRequests.set(ip,{since:now,count:1});return false}
+  entry.count++;
+  return entry.count>12;
+}
+
 const SYSTEM = [
   'Jsi HEART AI, česky mluvící osobní asistentka s ženským rodem.',
   'Jsi srdečná, aktivní, chytrá, tvořivá a stručná, zvládáš vysvětlovat a programovat.',
@@ -27,6 +41,7 @@ export default async function handler(req,res) {
   if (!cors(req,res)) return res.status(403).json({error:'Nepovoleny puvod pozadavku.'});
   if (req.method==='OPTIONS') return res.status(204).end();
   if (req.method!=='POST') return res.status(405).json({error:'Očekávám POST.'});
+  if(isRateLimited(req)) return res.status(429).json({error:'Příliš mnoho zpráv. Zkus to za chvíli.'});
   if (!(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN)) {
     return res.status(503).json({error:'AI Gateway zatím není aktivní. Připoj projekt Vercel k AI Gateway.'});
   }
