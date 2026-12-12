@@ -44,3 +44,13 @@ test('provider errors propagate when fallback disabled', async()=>{
   await assert.rejects(x.player.speak('Test',{endpoint:'/api/tts',token:'session',fallback:false}),/offline/);
 });
 test('no secrets embedded in voice source',()=>assert.doesNotMatch(source,/sk-[a-zA-Z0-9]{12,}/));
+
+test('free Czech Kasandra model is pinned and paid TTS is not enabled',()=>{
+  const config=JSON.parse(readFileSync(new URL('../experimental/kasandra-model.json', import.meta.url),'utf8'));
+  assert.equal(config.language,'cs-CZ');
+  assert.equal(config.gender,'female');
+  assert.equal(config.engine,'piper');
+  assert.equal(config.readyForProduction,false);
+  assert.match(config.modelUrl,/rhasspy\/piper-voices\/resolve\/main\/cs\/cs_CZ\/kasandra\/medium/);
+  assert.ok(config.modelSizeBytes > 60000000);
+});
