@@ -1,0 +1,39 @@
+name: HEART AI free-model connectivity test
+
+on:
+  push:
+    paths:
+      - '.github/workflows/test-ai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-ai-response:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check HEART AI model response
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error
+          payload={"messages":[{"role":"user","content":"Napiš jednu krátkou českou větu jako HEART AI."}],"mode":"chat","memory":[]}
+          req=urllib.request.Request(
+              "https://heart-ai-app-eight.vercel.app/api/chat",
+              data=json.dumps(payload,ensure_ascii=False).encode("utf-8"),
+              headers={"Content-Type":"application/json","Origin":"https://steffansalvatore-boop.github.io"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req,timeout=55) as resp:
+                  data=json.load(resp)
+                  answer=data.get("text","")
+                  print("HTTP",resp.status,"MODEL",data.get("model"))
+                  print("AI_ANSWER",answer[:300])
+                  if not isinstance(answer,str) or not answer.strip():
+                      raise RuntimeError("AI returned empty text")
+          except urllib.error.HTTPError as e:
+              print("HTTP_ERROR",e.code,e.read().decode("utf-8","replace")[:200])
+              raise
+          PY
