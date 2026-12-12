@@ -1,0 +1,32 @@
+name: HEART AI Stripe sandbox tests
+on:
+  push:
+    paths:
+      - 'api/premium-*.js'
+      - 'premium.html'
+      - 'tests/premium.test.mjs'
+      - '.github/workflows/test-premium.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test sandbox checkout, CORS, and no real payments
+        run: node --test tests/premium.test.mjs
+      - name: Verify static premium messaging
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html=Path('premium.html').read_text(encoding='utf-8')
+          assert 'Žádné platby nevybíráme' in html
+          assert 'Testovací platba – 0 Kč' in html
+          assert 'Premium se neodemkne' in html
+          assert 'stripe' in Path('api/premium-checkout.js').read_text(encoding='utf-8')
+          print('Premium remains sandbox-only: OK')
+          PY
