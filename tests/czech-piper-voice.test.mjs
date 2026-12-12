@@ -6,7 +6,6 @@ const adapter = readFileSync(new URL('offline-piper-adapter.js',base),'utf8');
 const voice = readFileSync(new URL('czech-piper-voice.js',base),'utf8')
   .replace("import { createOfflinePiperAdapter } from './offline-piper-adapter.js';", '');
 const {createOfflinePiperAdapter}=await import('data:text/javascript;base64,'+Buffer.from(adapter).toString('base64'));
-const {createCzechPiperVoice}=await import('data:text/javascript;base64,'+Buffer.from('const createOfflinePiperAdapter=globalThis.__testAdapter;\n'+voice).toString('base64')).catch(()=>({}));
 globalThis.__testAdapter=createOfflinePiperAdapter;
 const {createCzechPiperVoice: createVoice}=await import('data:text/javascript;base64,'+Buffer.from('const createOfflinePiperAdapter=globalThis.__testAdapter;\n'+voice+'\n//#'+Date.now()).toString('base64'));
 test('Kasandra is selected and speech is played',async()=>{
