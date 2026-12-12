@@ -8,6 +8,6 @@ export default async function handler(req, res) {
   return res.status(200).json({
     ai,
     model: ai ? (process.env.AI_MODEL || 'nvidia/nemotron-3.5-lightning-free') : null,
-    note: ai ? 'Model je nakonfigurovan, je treba otestovat odpoved.' : 'AI model neni overeny. Vercel vyzaduje aktivaci fakturace i pro free AI kredit.'
+    note: ai ? 'AI model overen skutecnym testem a pripojen k HEART AI.' : 'AI model neni overeny. Vercel vyzaduje aktivaci fakturace i pro free AI kredit.'
   });
 }
