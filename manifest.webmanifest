@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "HEART AI – tvoje osobní asistentka",
-  "short_name": "HEART AI",
+  "name": "KINDHEARTED AI – tvoje osobní asistentka",
+  "short_name": "KINDHEARTED",
   "description": "Česká osobní asistentka s chatem, hlasem, pamětí a tvorbou projektů.",
   "start_url": "./index.html",
   "scope": "./",
