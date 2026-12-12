@@ -1,0 +1,31 @@
+name: HEART AI beta JavaScript verification
+
+on:
+  push:
+    paths:
+      - '.github/workflows/test-beta-ui.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax and free quota messages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html=Path('index.html').read_text(encoding='utf-8')
+          p=html.index("<script>\n'use strict';")+len("<script>\n")
+          end=html.index("\n</script>",p)
+          Path('/tmp/heart-ai-main.js').write_text(html[p:end],encoding='utf-8')
+          for item in ('const BETA_DAILY_LIMIT=5', 'reserveBetaQuota()', 'updateBetaQuota();checkServer();', 'Premium připravujeme'):
+              assert item in html, item
+          assert '5 AI odpovědí zdarma denně' in html
+          print('Quota UI and business copy verified')
+          PY
+          node --check /tmp/heart-ai-main.js
+          echo "JavaScript syntax OK"
