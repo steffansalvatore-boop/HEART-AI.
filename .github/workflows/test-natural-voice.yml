@@ -5,6 +5,7 @@ on:
       - feature/natural-czech-voice-prototype
     paths:
       - 'experimental/natural-voice-player.js'
+      - 'experimental/voice-preview.html'
       - 'tests/natural-voice.test.mjs'
       - '.github/workflows/test-natural-voice.yml'
   workflow_dispatch:
@@ -20,3 +21,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/natural-voice.test.mjs
+      - run: node -e "const fs=require('node:fs');const s=fs.readFileSync('experimental/voice-preview.html','utf8');if(!s.includes('natural-voice-player.js')||!s.includes('Zastavit'))process.exit(1)"
