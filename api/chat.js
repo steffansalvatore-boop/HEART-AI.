@@ -72,7 +72,7 @@ export default async function handler(req,res) {
       system,
       messages,
       temperature:0.6,
-      maxOutputTokens:850
+      maxOutputTokens:2048
     });
     if(!result.text?.trim()) return res.status(502).json({error:'AI model vrátil prázdnou odpověď.'});
     return res.status(200).json({text:result.text,model:MODEL});
