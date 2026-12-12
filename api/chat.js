@@ -32,7 +32,8 @@ const SYSTEM = [
 function cors(req,res) {
   const origin=req.headers.origin||'';
   const selfOrigin=process.env.VERCEL_URL ? 'https://'+process.env.VERCEL_URL : '';
-  if (origin && origin !== GITHUB_ORIGIN && origin !== selfOrigin) return false;
+  const allowed = new Set([GITHUB_ORIGIN,selfOrigin,'https://heart-ai-app-eight.vercel.app','https://heart-ai-app-steffansalvatore-2883.vercel.app',process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL : '']);
+  if (origin && !allowed.has(origin)) return false;
   res.setHeader('Access-Control-Allow-Origin',origin || GITHUB_ORIGIN);
   res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','Content-Type');
