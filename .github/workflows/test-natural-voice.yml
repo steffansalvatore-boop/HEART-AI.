@@ -12,6 +12,7 @@ on:
       - 'experimental/kasandra-onnx-engine.js'
       - 'experimental/pcm-to-wav.js'
       - 'experimental/czech-piper-phonemizer.js'
+      - 'experimental/kasandra-pipeline.js'
       - 'tests/czech-piper-phonemizer.test.mjs'
       - 'tests/pcm-to-wav.test.mjs tests/czech-piper-phonemizer.test.mjs'
       - 'tests/kasandra-onnx-engine.test.mjs tests/pcm-to-wav.test.mjs'
