@@ -1,0 +1,57 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kasandra – skutečný hlasový test</title><style>body{font:16px system-ui;background:#111322;color:#fff;max-width:640px;margin:auto;padding:20px}button{padding:14px;border:0;border-radius:12px;background:#ff477e;color:white;font-size:17px}button:disabled{opacity:.5}textarea{width:100%;box-sizing:border-box;padding:12px;background:#25283a;color:white;border:1px solid #666;border-radius:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h2>♥ Kasandra – test skutečné češtiny</h2><p>Tento test stáhne přibližně 61 MB hlasového modelu a další soubory. Použij Wi-Fi, pokud nechceš čerpat mobilní data. Není součástí hlavní aplikace.</p><textarea id="msg" rows="3">Ahoj, já jsem Kasandra. Vítám tě v KINDHEARTED AI.</textarea><p><button id="go">Stáhnout a promluvit</button> <button id="stop" disabled>Zastavit</button></p><pre id="status">Připraveno. Nic se nestahuje bez kliknutí.</pre><script src="https://piper-tts.github.io/vendor/ort/ort.wasm.min.js"></script><script src="https://piper-tts.github.io/vendor/phonemize/piper_phonemize.js"></script><script>
+const base='https://piper-tts.github.io/vendor/', model='https://huggingface.co/rhasspy/piper-voices/resolve/main/cs/cs_CZ/kasandra/medium/cs_CZ-kasandra-medium.onnx';
+const log=t=>document.getElementById('status').textContent=t;
+let engine=null,ctx=null,source=null,stopRequested=false;
+ort.env.wasm.wasmPaths=base+'ort/';ort.env.wasm.numThreads=1;
+async function getEngine(){
+ if(engine)return engine;
+ log('Načítám hlasový model a českou konfiguraci…');
+ const [mr,cr]=await Promise.all([fetch(model),fetch(model+'.json')]);
+ if(!mr.ok||!cr.ok)throw Error('Model/config HTTP '+mr.status+'/'+cr.status);
+ const [bytes,cfg]=await Promise.all([mr.arrayBuffer(),cr.json()]);
+ log('Načítám ONNX Runtime…');
+ const session=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']});
+ engine={session,cfg};
+ return engine;
+}
+let phonemizer;
+async function phonemes(text,lang){
+ if(!phonemizer){
+  log('Načítám český fonemizér eSpeak-NG…');
+  let lines=[];
+  const mod=await createPiperPhonemize({print:s=>lines.push(JSON.parse(s)),printErr:s=>console.warn(s),locateFile:f=>base+'phonemize/'+f});
+  phonemizer={run(t,l){lines=[];const code=mod.callMain(['--espeak_data','/espeak-ng-data','--language',l,'--input',JSON.stringify([{text:t}])]);if(code!==0||!lines[0]?.phoneme_ids?.length)throw Error('Fonemizér nevydal fonémy');return lines[0].phoneme_ids;}};
+ }
+ return phonemizer.run(text,lang);
+}
+async function synth(text){
+ const {session,cfg}=await getEngine();
+ const ids=await phonemes(text,cfg.espeak?.voice||'cs');
+ if(stopRequested)return;
+ log('Počítám český hlas Kasandra…');
+ const feeds={input:new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(ids.length)),[1]),scales:new ort.Tensor('float32',Float32Array.from([cfg.inference?.noise_scale??0.667,cfg.inference?.length_scale??1,cfg.inference?.noise_w??0.8]),[3])};
+ if((cfg.num_speakers??1)>1)feeds.sid=new ort.Tensor('int64',BigInt64Array.of(0n),[1]);
+ const result=await session.run(feeds);
+ const pcm=result.output?.data;
+ if(!pcm?.length)throw Error('ONNX nevrátil zvuk');
+ return {pcm,sampleRate:cfg.audio.sample_rate};
+}
+document.getElementById('go').onclick=async()=>{
+ const go=document.getElementById('go'),stop=document.getElementById('stop');
+ go.disabled=true;stop.disabled=false;stopRequested=false;
+ const started=performance.now();
+ try{
+  ctx ||= new (window.AudioContext||window.webkitAudioContext)();
+  await ctx.resume();
+  const result=await synth(document.getElementById('msg').value.trim());
+  if(!result||stopRequested)return;
+  const buffer=ctx.createBuffer(1,result.pcm.length,result.sampleRate);
+  buffer.getChannelData(0).set(result.pcm);
+  source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
+  source.onended=()=>{source=null;go.disabled=false;stop.disabled=true;};
+  source.start();
+  log('Kasandra přehrává. Doba přípravy: '+((performance.now()-started)/1000).toFixed(1)+' s. Délka: '+(result.pcm.length/result.sampleRate).toFixed(1)+' s.');
+ }catch(e){log('Chyba: '+(e?.message||e));console.error(e);}finally{if(!source){go.disabled=false;stop.disabled=true;}}
+};
+document.getElementById('stop').onclick=()=>{stopRequested=true;if(source){source.stop();source=null;}document.getElementById('go').disabled=false;document.getElementById('stop').disabled=true;log('Zastaveno.');};
+</script></html>
