@@ -6,6 +6,8 @@ on:
     paths:
       - 'experimental/natural-voice-player.js'
       - 'experimental/voice-preview.html'
+      - 'experimental/offline-piper-adapter.js'
+      - 'tests/offline-piper.test.mjs'
       - 'tests/natural-voice.test.mjs'
       - '.github/workflows/test-natural-voice.yml'
   workflow_dispatch:
@@ -20,5 +22,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/natural-voice.test.mjs
+      - run: node --test tests/natural-voice.test.mjs tests/offline-piper.test.mjs
       - run: node -e "const fs=require('node:fs');const s=fs.readFileSync('experimental/voice-preview.html','utf8');if(!s.includes('natural-voice-player.js')||!s.includes('Zastavit'))process.exit(1)"
