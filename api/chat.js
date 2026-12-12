@@ -1,7 +1,7 @@
 import { generateText } from 'ai';
 
 // Skutečný AI chat: tajné přístupy zůstávají na serveru, nikdy v HTML aplikaci.
-const MODEL = process.env.AI_MODEL || 'reflection/beam-free';
+const MODEL = process.env.AI_MODEL || 'nvidia/nemotron-3.5-lightning-free';
 const GITHUB_ORIGIN = 'https://steffansalvatore-boop.github.io';
 const SYSTEM = [
   'Jsi HEART AI, česky mluvící osobní asistentka s ženským rodem.',
