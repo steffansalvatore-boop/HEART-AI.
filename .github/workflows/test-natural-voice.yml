@@ -1,0 +1,41 @@
+name: Natural Czech voice prototype checks
+on:
+  push:
+    branches:
+      - feature/natural-czech-voice-prototype
+    paths:
+      - 'experimental/natural-voice-player.js'
+      - 'experimental/voice-preview.html'
+      - 'experimental/offline-piper-adapter.js'
+      - 'experimental/czech-piper-voice.js'
+      - 'experimental/kasandra-source.js'
+      - 'experimental/kasandra-onnx-engine.js'
+      - 'experimental/pcm-to-wav.js'
+      - 'experimental/czech-piper-phonemizer.js'
+      - 'experimental/kasandra-pipeline.js'
+      - 'kasandra-voice.js'
+      - 'index.html'
+      - 'tests/kasandra-chat-integration.test.mjs'
+      - 'tests/kasandra-pipeline.integration.test.mjs tests/kasandra-chat-integration.test.mjs'
+      - 'tests/czech-piper-phonemizer.test.mjs tests/kasandra-pipeline.integration.test.mjs'
+      - 'tests/pcm-to-wav.test.mjs tests/czech-piper-phonemizer.test.mjs'
+      - 'tests/kasandra-onnx-engine.test.mjs tests/pcm-to-wav.test.mjs'
+      - 'tests/kasandra-source.test.mjs tests/kasandra-onnx-engine.test.mjs'
+      - 'tests/czech-piper-voice.test.mjs tests/kasandra-source.test.mjs'
+      - 'tests/offline-piper.test.mjs'
+      - 'tests/natural-voice.test.mjs'
+      - '.github/workflows/test-natural-voice.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/natural-voice.test.mjs tests/offline-piper.test.mjs tests/czech-piper-voice.test.mjs
+      - run: node -e "const fs=require('node:fs');const s=fs.readFileSync('experimental/voice-preview.html','utf8');if(!s.includes('natural-voice-player.js')||!s.includes('Zastavit'))process.exit(1)"

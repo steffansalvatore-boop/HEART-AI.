@@ -1,0 +1,13 @@
+{
+  "name": "Kasandra",
+  "language": "cs-CZ",
+  "gender": "female",
+  "engine": "piper",
+  "execution": "local-experimental",
+  "license": "MIT (verify model card before distribution)",
+  "modelUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/main/cs/cs_CZ/kasandra/medium/cs_CZ-kasandra-medium.onnx",
+  "configUrl": "https://huggingface.co/rhasspy/piper-voices/resolve/main/cs/cs_CZ/kasandra/medium/cs_CZ-kasandra-medium.onnx.json",
+  "modelSizeBytes": 63511038,
+  "readyForProduction": false,
+  "notes": "Requires browser WASM phonemizer, ONNX runtime, local device performance and license verification; no paid API."
+}

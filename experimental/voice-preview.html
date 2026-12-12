@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KINDHEARTED AI — test hlasu</title>
+<style>body{background:#12121d;color:white;font:16px system-ui;max-width:560px;margin:36px auto;padding:18px}button{background:#fa4b8a;color:white;border:0;border-radius:12px;padding:14px;margin:6px;cursor:pointer}textarea{width:100%;box-sizing:border-box;border-radius:10px;padding:12px;background:#262638;color:white}small{color:#bbb}#status{padding:12px}</style></head>
+<body><h1>♥ Test českého hlasu</h1><p>Toto je oddělená testovací stránka. Používá zatím hlas telefonu, nikoli nový přirozený AI hlas. Nic neukládá ani neúčtuje.</p>
+<label for="message">Text k přečtení</label><textarea id="message" rows="4">Ahoj! Jsem KINDHEARTED AI. Zkoušíme, jestli jde hlas spustit a bezpečně zastavit.</textarea>
+<div><button id="check">Zkontrolovat telefon</button><button id="speak">Přečíst česky</button><button id="stop">Zastavit</button></div><p id="status" role="status">Připraveno</p><pre id="diagnostics" aria-live="polite" style="white-space:pre-wrap"></pre><small>Pro nejlepší výsledek použij Chrome na Androidu. Kvalita hlasu závisí na hlasech nainstalovaných v telefonu.</small>
+<script type="module">
+import {createVoicePlayer} from './natural-voice-player.js';
+const player=createVoicePlayer();
+const status=document.getElementById('status');
+document.getElementById('check').addEventListener('click',async()=>{
+ const voices=globalThis.speechSynthesis?.getVoices?.()||[];
+ const cs=voices.filter(v=>v.lang?.toLowerCase().startsWith('cs'));
+ const checks=[
+ ['HTTPS',location.protocol==='https:'],
+ ['WebAssembly',typeof WebAssembly!=='undefined'],
+ ['Zvuk',typeof Audio!=='undefined'],
+ ['Lokální úložiště',typeof navigator.storage?.estimate==='function'],
+ ['Český hlas telefonu',cs.length>0],
+ ['Sdílená paměť',typeof SharedArrayBuffer!=='undefined']
+ ];
+ let quota='';
+ try{const x=await navigator.storage?.estimate?.();quota=x?.quota?' Dostupná kvóta: '+Math.round(x.quota/1048576)+' MB':''}catch{}
+ document.getElementById('diagnostics').textContent=checks.map(([name,ok])=>(ok?'✓ ':'✗ ')+name).join('\\n')+quota+'\\nPiper Kasandra není na této stránce dosud připojená.';
+});
+document.getElementById('speak').addEventListener('click',async()=>{
+ status.textContent='Spouštím hlas telefonu…';
+ try {await player.speak(document.getElementById('message').value);status.textContent='Přehrávání spuštěno.'}
+ catch(e){status.textContent='Hlas není dostupný: '+e.message}
+});
+document.getElementById('stop').addEventListener('click',()=>{player.stop();status.textContent='Zastaveno.'});
+window.addEventListener('pagehide',()=>player.stop());
+</script></body></html>
