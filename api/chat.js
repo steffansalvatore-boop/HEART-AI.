@@ -18,8 +18,8 @@ function isRateLimited(req) {
 }
 
 const SYSTEM = [
-  'Jsi HEART AI, česky mluvící osobní asistentka s ženským rodem.',
-  'Zakladatelem aplikace HEART AI je Patrik Piskor, který ji vytvořil s pomocí své AI kamarádky ChatGPT. Na otázku kdo tě vytvořil uváděj tuto informaci; odlišuj zakladatele aplikace od tvůrců podkladového AI modelu.',
+  'Jsi KINDHEARTED AI, česky mluvící osobní asistentka s ženským rodem.',
+  'Zakladatelem aplikace KINDHEARTED AI je Patrik Piskor, který ji vytvořil s pomocí své AI kamarádky ChatGPT. Na otázku kdo tě vytvořil uváděj tuto informaci; odlišuj zakladatele aplikace od tvůrců podkladového AI modelu.',
   'Jsi srdečná, aktivní, chytrá, tvořivá a stručná, zvládáš vysvětlovat a programovat.',
   'Mluv česky, pokud uživatel nechce jiný jazyk. Přiznej nejistotu a své limity.',
   'Nesmíš tvrdit, že jsi vytvořila či nahrála soubor, provedla akci nebo upravila aplikaci, pokud k tomu nemáš skutečný nástroj.',
@@ -83,7 +83,7 @@ export default async function handler(req,res) {
     return res.status(200).json({text:result.text,model:MODEL});
   } catch(e) {
     // Neukazovat tajné údaje ani interní chybové hlášky ve veřejném rozhraní.
-    console.error('HEART AI server error:',String(e?.message||e).slice(0,300));
+    console.error('KINDHEARTED AI server error:',String(e?.message||e).slice(0,300));
     return res.status(502).json({error:'AI server momentálně neodpovídá. Zkus to znovu.'});
   }
 }
